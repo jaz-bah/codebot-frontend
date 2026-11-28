@@ -6,16 +6,15 @@ import { createAuthClient } from "better-auth/react"
 /**
  * BetterAuth client for the NestJS backend auth system (Backend/Brain/RUNBOOK.md).
  *
- * - SAME-ORIGIN by design: the frontend's custom server (server.mjs) proxies
- *   /api/** and /socket.io/** to the backend, so every auth/session cookie is
+ * - SAME-ORIGIN by design: the frontend proxies /api/** (server.mjs on Node,
+ *   Next rewrites on Vercel) to the backend, so every auth/session cookie is
  *   first-party on THIS host. Cross-origin calls to the backend origin would
- *   make browsers treat the cookies as third-party and block them (the two
- *   onrender.com subdomains are cross-site — onrender.com is a Public Suffix).
+ *   make browsers treat the cookies as third-party and block them.
  * - Sessions are cookie-based (httpOnly `better-auth.session_token`), 7-day
  *   sliding expiry. Never read/manipulate the cookie — call the client.
  * - Backend listens on PORT 3000, auth routes mounted under `/api/auth/**`.
  * - Run the frontend dev server on port 3001 (backend owns 3000); in dev the
- *   Next rewrites fallback proxies to localhost:3000 (BACKEND_ORIGIN).
+ *   Next rewrites fallback proxies to localhost:3000 (BACKEND_URL).
  */
 export const API_URL =
   typeof window !== "undefined"

@@ -15,6 +15,7 @@ export const ROUTES = {
     root: "/dev-tools",
     textTransform: "/dev-tools/text-transform",
     textCompare: "/dev-tools/text-compare",
+    boxShadow: "/dev-tools/box-shadow",
   },
   dashboard: {
     root: "/dashboard",

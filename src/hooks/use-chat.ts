@@ -17,7 +17,7 @@ import {
   sendChatMessage,
   startConversation,
 } from "@/services/chat.service";
-import { getChatSocket } from "@/services/chat-socket";
+import { subscribeChatRealtime } from "@/services/chat-realtime";
 import type {
   ConversationUpdatedEvent,
   MessageNewEvent,
@@ -127,7 +127,7 @@ export function useMarkConversationRead() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Socket                                                              */
+/* Realtime (Ably)                                                     */
 /* ------------------------------------------------------------------ */
 
 export type ChatSocketHandlers = {
@@ -137,8 +137,10 @@ export type ChatSocketHandlers = {
 };
 
 /**
- * Wires the singleton /chat socket to handler callbacks. Handlers are kept
- * in a ref so reconnects never rebind or tear down the connection.
+ * Subscribes the shared Ably client to the caller's user channel. Handlers
+ * are kept in a ref so reconnects never rebind or tear down the connection.
+ * The hook name is retained so ChatWidget (and future consumers) keep the
+ * same API after the Socket.IO → Ably migration.
  */
 export function useChatSocket(handlers: ChatSocketHandlers): void {
   const handlersRef = React.useRef(handlers);
@@ -147,26 +149,12 @@ export function useChatSocket(handlers: ChatSocketHandlers): void {
   });
 
   React.useEffect(() => {
-    const socket = getChatSocket();
-
-    const onMessageNew = (payload: MessageNewEvent) =>
-      handlersRef.current.onMessageNew?.(payload);
-    const onConversationUpdated = (payload: ConversationUpdatedEvent) =>
-      handlersRef.current.onConversationUpdated?.(payload);
-    const onMessagesRead = (payload: MessagesReadEvent) =>
-      handlersRef.current.onMessagesRead?.(payload);
-
-    socket.on("message:new", onMessageNew);
-    socket.on("conversation:updated", onConversationUpdated);
-    socket.on("messages:read", onMessagesRead);
-    socket.connect();
-
-    return () => {
-      socket.off("message:new", onMessageNew);
-      socket.off("conversation:updated", onConversationUpdated);
-      socket.off("messages:read", onMessagesRead);
-      socket.disconnect();
-    };
+    return subscribeChatRealtime({
+      onMessageNew: (payload) => handlersRef.current.onMessageNew?.(payload),
+      onConversationUpdated: (payload) =>
+        handlersRef.current.onConversationUpdated?.(payload),
+      onMessagesRead: (payload) => handlersRef.current.onMessagesRead?.(payload),
+    });
     // Bind once per mounted owner.
   }, []);
 }

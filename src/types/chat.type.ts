@@ -1,7 +1,7 @@
 /**
  * Chat domain types (see Brain/api-guide/chat-api-guide.md).
  * Transport lives in services/chat.service.ts (REST) and
- * services/chat-socket.ts (Socket.IO namespace /chat); react-query wiring in
+ * services/chat-realtime.ts (Ably user channel); react-query wiring in
  * hooks/use-chat.ts.
  */
 
@@ -151,7 +151,7 @@ export type ChatShareChunk = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Socket.IO events (namespace /chat, server → client)                 */
+/* Realtime events (Ably user channel, server → client)                */
 /* ------------------------------------------------------------------ */
 
 /** Fired after the insert+stamp transaction commits. */

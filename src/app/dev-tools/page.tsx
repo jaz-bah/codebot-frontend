@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CaseUpper, GitCompareArrows, Sparkles } from "lucide-react";
+import { ArrowRight, CaseUpper, GitCompareArrows, Layers, Sparkles } from "lucide-react";
 
 import { Section, SectionCard } from "@/components/shared/Section";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,13 @@ const TOOLS = [
     description:
       "Compare two blocks of text and highlight every addition, removal and modification. Switch between side-by-side and inline views, ignore whitespace or case, and get instant difference statistics.",
     icon: GitCompareArrows,
+  },
+  {
+    href: ROUTES.devTools.boxShadow,
+    title: "Box Shadow Generator",
+    description:
+      "Design CSS box shadows with live preview: horizontal and vertical offsets, blur, spread, colour, opacity, inset or outset, and as many stacked layers as you need. Copy the generated CSS when it looks right.",
+    icon: Layers,
   },
 ] as const;
 

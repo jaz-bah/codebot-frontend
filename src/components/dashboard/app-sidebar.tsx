@@ -97,6 +97,7 @@ const NAV_ITEMS: NavItem[] = [
   { title: "Dev Tools", icon: Wand, href: ROUTES.devTools.root, sub: [
     { title: "Text Transform", href: ROUTES.devTools.textTransform },
     { title: "Text Compare", href: ROUTES.devTools.textCompare },
+    { title: "Box Shadow", href: ROUTES.devTools.boxShadow },
   ] },
   { title: "Commands", icon: Terminal, href: ROUTES.dashboard.commands.root, sub: [
     { title: "GitHub", href: ROUTES.dashboard.commands.github },

@@ -12,12 +12,12 @@ chat), global search, commands/MVC cheat sheets, code & rich-text editors.
 | Piece | Repo | Host |
 |---|---|---|
 | Frontend | `jaz-bah/codebot-frontend` (this repo) | Vercel |
-| Backend (NestJS + BetterAuth + TypeORM + Socket.IO) | `jaz-bah/codebot-backend` | Render (long-running service — Socket.IO needs it, serverless can't host it) |
+| Backend (NestJS + BetterAuth + TypeORM + Ably realtime) | `jaz-bah/codebot-backend` | Vercel (serverless; chat realtime via Ably, no WebSockets) |
 | Database | Neon PostgreSQL (pooled, SSL) | Neon |
 
 ## Environment
 
-One knob drives every backend URL (auth, REST, chat socket): see
+One knob drives every backend URL (auth, REST, chat): see
 `src/lib/auth-client.ts` → `API_URL` from `NEXT_PUBLIC_API_URL`.
 
 - Dev: `.env` → `NEXT_PUBLIC_API_URL=http://localhost:3000` (backend on

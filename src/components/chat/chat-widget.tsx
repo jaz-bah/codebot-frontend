@@ -68,7 +68,7 @@ import { cn } from "cn";
 /* Constants                                                           */
 /* ------------------------------------------------------------------ */
 
-/** REST is the only send path; the socket just listens. */
+/** REST is the only send path; the realtime channel just listens. */
 const MAX_MESSAGE_LENGTH = 5000;
 
 /* ------------------------------------------------------------------ */
@@ -94,8 +94,8 @@ function useTrimmedDebouncedValue(value: string, delay = 300): string {
 /**
  * Floating chat bubble (fixed bottom-right) opening a panel with every
  * chat feature: people search, conversation list, thread, receipts and
- * workspace sharing. Mounted once per DashboardShell so the socket and
- * the conversation cache stay warm across navigation.
+ * workspace sharing. Mounted once per DashboardShell so the realtime
+ * subscription and the conversation cache stay warm across navigation.
  */
 export function ChatWidget() {
   const queryClient = useQueryClient();
@@ -107,14 +107,14 @@ export function ChatWidget() {
   const activeConversation = conversations.find((c) => c.id === activeId);
 
   /* `mutate` identity is stable, so the effect fires on thread switches
-   * only — and the socket handler can safely mark read whenever a live
+   * only — and the realtime handler can safely mark read whenever a live
    * message lands in the open thread. */
   const { mutate: markConversationRead } = useMarkConversationRead();
   React.useEffect(() => {
     if (open && activeId) markConversationRead(activeId);
   }, [open, activeId, markConversationRead]);
 
-  /* Live updates: the socket handlers stay dumb — they just mark REST
+  /* Live updates: the realtime handlers stay dumb — they just mark REST
    * queries stale so every receipt/broadcast flows through the cache. */
   useChatSocket({
     onMessageNew: (event) => {

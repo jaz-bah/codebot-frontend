@@ -7,15 +7,15 @@
  * third-party and blocked it. Now the frontend on Render is the ONLY host
  * the browser talks to:
  *
- *   browser → codebotapp.onrender.com (this server)
- *       ├── /api/**        → proxied to the backend service (cookies become
- *       │                    first-party on this host — OAuth + sessions work)
- *       ├── /socket.io/**  → proxied, incl. the WebSocket upgrade (Render
- *       │                    supports WS passthrough) — the chat gateway auths
- *       │                    off the session cookie, which now flows too
+ *   browser → frontend origin (this server)
+ *       ├── /api/**  → proxied to the backend service (cookies become
+ *       │              first-party on this host — OAuth + sessions work)
  *       └── everything else → Next.js renders
  *
- * - BetterAuth `baseURL` (backend env `APP_URL`) must equal THIS origin so
+ * - Realtime chat does NOT traverse this proxy: the browser fetches an Ably
+ *   token through `/chat/realtime-token` (covered by the /api-style proxy via
+ *   Next's fallback rewrite) and then connects directly to Ably.
+ * - BetterAuth `baseURL` (backend env `FRONTEND_URL`) must equal THIS origin so
  *   OAuth callbacks / verify-email / reset links all land here.
  * - No CORS involvement anywhere: same-origin from the browser's view.
  * - Dev keeps `next dev -p 3001` (backend on localhost:3000 is same-origin
@@ -45,20 +45,10 @@ const proxy = httpProxy.createProxyServer({
 app.prepare().then(() => {
   const server = createServer((req, res) => {
     const url = req.url ?? ''
-    if (url.startsWith('/api/') || url === '/api' || url.startsWith('/socket.io/')) {
+    if (url.startsWith('/api/') || url === '/api') {
       proxy.web(req, res)
     } else {
       handle(req, res)
-    }
-  })
-
-  // WebSocket upgrades (Socket.IO transport=websocket) must be relayed
-  // frame-agnostically — http-proxy pipes the raw socket both ways.
-  server.on('upgrade', (req, socket, head) => {
-    if (req.url?.startsWith('/socket.io/')) {
-      proxy.ws(req, socket, head)
-    } else {
-      socket.destroy()
     }
   })
 
@@ -75,7 +65,6 @@ app.prepare().then(() => {
         }),
       )
     } else if ('destroy' in res && typeof res.destroy === 'function') {
-      // WebSocket / upgrade target errors: no HTTP response object.
       res.destroy()
     }
   })

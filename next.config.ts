@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Same var server.mjs uses for /api + /socket.io proxying — one knob for both.
+// Same var server.mjs uses for /api proxying — one knob for both.
 // (BACKEND_ORIGIN kept as a legacy alias.) Rewrites are baked into the build,
 // so this must be present when the frontend service builds.
 const backendOrigin =
@@ -21,13 +21,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Same-origin API proxy. In production, server.mjs already relays /api/** and
-  // /socket.io/** (incl. WebSocket upgrade) to the backend before Next sees the
-  // request. This fallback catches the backend's root-level routes (/todos,
+  // Same-origin API proxy. In production, server.mjs relays /api/** to the
+  // backend before Next sees the request; on Vercel this rewrite does the same
+  // job at the edge. It catches the backend's root-level routes (/chat, /todos,
   // /experts, /posts, /health, …) in BOTH dev (`next dev`) and prod: anything
   // that is not a frontend page/static asset is proxied to the backend, so the
   // browser only ever talks to THIS origin — auth/session cookies stay
   // first-party (survive third-party-cookie blocking) and CORS is not involved.
+  // Realtime chat no longer needs a WebSocket proxy: browsers connect straight
+  // to Ably using a token fetched through this same proxy.
   async rewrites() {
     return {
       fallback: [
