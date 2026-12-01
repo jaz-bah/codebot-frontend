@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CaseUpper, GitCompareArrows, Layers, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CaseUpper,
+  GitCompareArrows,
+  Layers,
+  Palette,
+  Sparkles,
+} from "lucide-react";
 
 import { Section, SectionCard } from "@/components/shared/Section";
 import { Button } from "@/components/ui/button";
@@ -38,6 +45,13 @@ const TOOLS = [
     description:
       "Design CSS box shadows with live preview: horizontal and vertical offsets, blur, spread, colour, opacity, inset or outset, and as many stacked layers as you need. Copy the generated CSS when it looks right.",
     icon: Layers,
+  },
+  {
+    href: ROUTES.devTools.gradient,
+    title: "Gradient Generator",
+    description:
+      "Compose linear, radial and conic CSS gradients with multiple colour stops, precise angles and focal points. Start from a preset or roll a random palette, then copy the CSS or export a PNG.",
+    icon: Palette,
   },
 ] as const;
 
