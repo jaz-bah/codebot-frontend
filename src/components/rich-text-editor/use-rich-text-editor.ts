@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useEditor, useEditorState } from "@tiptap/react"
-import type { Editor } from "@tiptap/core"
+import { Extension, type Editor } from "@tiptap/core"
 import { StarterKit } from "@tiptap/starter-kit"
 import { Placeholder } from "@tiptap/extensions"
 
@@ -55,6 +55,33 @@ export const DEFAULT_TOOLBAR_ITEMS: RichTextEditorToolbarItem[] = [
 ]
 
 /**
+ * One indent step in prose. Non-breaking spaces survive HTML serialization
+ * (plain spaces/tabs are collapsed on re-parse), so indentation stays put
+ * after a save + reload.
+ */
+const PROSE_INDENT = "\u00A0\u00A0\u00A0\u00A0"
+
+/**
+ * Tab inside the editable surface must not move focus out of the editor.
+ * Lists keep their built-in nest/un-nest handling and code blocks their
+ * own indentation; every other block gets an indent at the cursor.
+ */
+const TabIndentation = Extension.create({
+  name: "tabIndentation",
+  addKeyboardShortcuts() {
+    return {
+      Tab: ({ editor }) => {
+        if (!editor.isEditable) return false
+        if (editor.isActive("listItem") || editor.isActive("codeBlock")) {
+          return false
+        }
+        return editor.commands.insertContent(PROSE_INDENT)
+      },
+    }
+  },
+})
+
+/**
  * Headless logic for RichTextEditor: controllable HTML document, the
  * engine instance (hidden behind our types), the command mapping and the
  * active-command snapshot. Use it directly to build a custom UI on top of
@@ -99,8 +126,11 @@ export function useRichTextEditor({
           // needs configuration — the kit already ships every command
           // this component exposes.
           link: { openOnClick: false, autolink: true },
+          // Tab inside a code block inserts spaces instead of leaving it.
+          codeBlock: { enableTabIndentation: true, tabSize: 2 },
         }),
         Placeholder.configure({ placeholder }),
+        TabIndentation,
         ...(userExtensions ?? []),
       ],
       editable,

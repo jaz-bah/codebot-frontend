@@ -149,9 +149,6 @@ export function useUpdateNote() {
     onSettled: (_data, _error, { fileId }) => {
       queryClient.invalidateQueries({ queryKey: noteKeys.detail(fileId) });
       queryClient.invalidateQueries({ queryKey: ["notes", "list"] });
-      // The tree is ordered by last activity, so a save moves this note to
-      // the top of its folder — refetch to reflect the new order.
-      queryClient.invalidateQueries({ queryKey: noteKeys.tree() });
     },
   });
 }

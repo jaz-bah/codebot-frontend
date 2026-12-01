@@ -148,6 +148,22 @@ export function useEditorWorkbench({
     onSave!(selectedFile)
   })
 
+  // Ctrl/Cmd+S saves without reaching for the topbar. Only registered when
+  // the workbench actually owns a save handler; the browser's own "save
+  // page" dialog is always suppressed while the workbench is mounted.
+  React.useEffect(() => {
+    if (!hasSave) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "s") {
+        return
+      }
+      event.preventDefault()
+      save()
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [hasSave, save])
+
   return {
     files,
     indexes,
