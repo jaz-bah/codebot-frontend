@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // Security upgrades are opted into explicitly, via `next upgrade --agent`.
+    agentUpgrade: "security",
   },
   cacheComponents: true,
   partialPrefetching: true,
