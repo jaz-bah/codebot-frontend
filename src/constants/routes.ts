@@ -17,9 +17,7 @@ export const ROUTES = {
     textTransform: "/dev-tools/text-transform",
     textCompare: "/dev-tools/text-compare",
     urlEncoder: "/dev-tools/url-encoder",
-    htmlEntities: "/dev-tools/html-entities",
     regexTester: "/dev-tools/regex-tester",
-    loremIpsum: "/dev-tools/lorem-ipsum",
     // CSS generators
     boxShadow: "/dev-tools/box-shadow",
     gradient: "/dev-tools/gradient",
@@ -34,7 +32,6 @@ export const ROUTES = {
     // Code utilities
     jsonFormatter: "/dev-tools/json-formatter",
     codeFormatter: "/dev-tools/code-formatter",
-    svgOptimizer: "/dev-tools/svg-optimizer",
     htmlToJsx: "/dev-tools/html-to-jsx",
     jwtDecoder: "/dev-tools/jwt-decoder",
     sqlFormatter: "/dev-tools/sql-formatter",

@@ -6,7 +6,6 @@ import {
   Circle,
   Clock3,
   Code2,
-  CodeXml,
   Database,
   FileCode2,
   Fingerprint,
@@ -22,9 +21,7 @@ import {
   Regex,
   Ruler,
   Scissors,
-  Shapes,
   SwatchBook,
-  Text,
 } from "lucide-react"
 
 import { ROUTES } from "@/constants/routes"
@@ -115,16 +112,6 @@ export const DEV_TOOLS: readonly DevToolDefinition[] = [
     keywords: ["url", "uri", "percent", "encode", "decode", "escape"],
   },
   {
-    id: "html-entities",
-    title: "HTML Entity Converter",
-    description:
-      "Escape HTML special characters to named or numeric entities, or decode entities back to readable text. Handles reserved characters, symbols and numeric escapes.",
-    href: ROUTES.devTools.htmlEntities,
-    icon: CodeXml,
-    category: "text",
-    keywords: ["html", "entity", "escape", "amp", "nbsp", "decode"],
-  },
-  {
     id: "regex-tester",
     title: "Regex Tester",
     description:
@@ -133,16 +120,6 @@ export const DEV_TOOLS: readonly DevToolDefinition[] = [
     icon: Regex,
     category: "text",
     keywords: ["regex", "regexp", "pattern", "match", "groups"],
-  },
-  {
-    id: "lorem-ipsum",
-    title: "Lorem Ipsum Generator",
-    description:
-      "Generate placeholder copy by paragraph, sentence or word count. Start with the classic opening and export plain text or ready-to-paste HTML.",
-    href: ROUTES.devTools.loremIpsum,
-    icon: Text,
-    category: "text",
-    keywords: ["lorem", "ipsum", "placeholder", "dummy", "filler", "text"],
   },
 
   // CSS generators ---------------------------------------------------
@@ -259,16 +236,6 @@ export const DEV_TOOLS: readonly DevToolDefinition[] = [
     icon: FileCode2,
     category: "code",
     keywords: ["format", "minify", "css", "javascript", "html", "beautify"],
-  },
-  {
-    id: "svg-optimizer",
-    title: "SVG Optimizer",
-    description:
-      "Strip comments, metadata and empty groups, trim numeric precision and minify markup while keeping a live SVG preview and byte-savings report.",
-    href: ROUTES.devTools.svgOptimizer,
-    icon: Shapes,
-    category: "code",
-    keywords: ["svg", "optimize", "minify", "vector", "path"],
   },
   {
     id: "html-to-jsx",
