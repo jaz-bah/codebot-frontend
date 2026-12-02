@@ -13,10 +13,36 @@ export const ROUTES = {
   },
   devTools: {
     root: "/dev-tools",
+    // Text utilities
     textTransform: "/dev-tools/text-transform",
     textCompare: "/dev-tools/text-compare",
+    urlEncoder: "/dev-tools/url-encoder",
+    htmlEntities: "/dev-tools/html-entities",
+    regexTester: "/dev-tools/regex-tester",
+    loremIpsum: "/dev-tools/lorem-ipsum",
+    // CSS generators
     boxShadow: "/dev-tools/box-shadow",
     gradient: "/dev-tools/gradient",
+    flexbox: "/dev-tools/flexbox",
+    cssGrid: "/dev-tools/css-grid",
+    borderRadius: "/dev-tools/border-radius",
+    clipPath: "/dev-tools/clip-path",
+    cssTransform: "/dev-tools/css-transform",
+    // Color utilities
+    colorPalette: "/dev-tools/color-palette",
+    colorConverter: "/dev-tools/color-converter",
+    // Code utilities
+    jsonFormatter: "/dev-tools/json-formatter",
+    codeFormatter: "/dev-tools/code-formatter",
+    svgOptimizer: "/dev-tools/svg-optimizer",
+    htmlToJsx: "/dev-tools/html-to-jsx",
+    jwtDecoder: "/dev-tools/jwt-decoder",
+    sqlFormatter: "/dev-tools/sql-formatter",
+    // Data utilities
+    timestamp: "/dev-tools/timestamp",
+    uuid: "/dev-tools/uuid",
+    cssUnits: "/dev-tools/css-units",
+    cronBuilder: "/dev-tools/cron-builder",
   },
   dashboard: {
     root: "/dashboard",

@@ -27,6 +27,7 @@ import {
   Wrench,
 } from "lucide-react"
 
+import { DEV_TOOLS } from "@/constants/dev-tools"
 import { ROUTES } from "@/constants/routes"
 import {
   Avatar,
@@ -94,12 +95,12 @@ const NAV_ITEMS: NavItem[] = [
   { title: "Presets", icon: Code, href: ROUTES.dashboard.presets },
   { title: "Tools", icon: Wrench, href: ROUTES.dashboard.tools },
   { title: "IDE Snippet", icon: FileCode, href: ROUTES.dashboard.ideSnippet },
-  { title: "Dev Tools", icon: Wand, href: ROUTES.devTools.root, sub: [
-    { title: "Text Transform", href: ROUTES.devTools.textTransform },
-    { title: "Text Compare", href: ROUTES.devTools.textCompare },
-    { title: "Box Shadow", href: ROUTES.devTools.boxShadow },
-    { title: "Gradient", href: ROUTES.devTools.gradient },
-  ] },
+  {
+    title: "Dev Tools",
+    icon: Wand,
+    href: ROUTES.devTools.root,
+    sub: DEV_TOOLS.map((tool) => ({ title: tool.title, href: tool.href })),
+  },
   { title: "Commands", icon: Terminal, href: ROUTES.dashboard.commands.root, sub: [
     { title: "GitHub", href: ROUTES.dashboard.commands.github },
     { title: "Linux", href: ROUTES.dashboard.commands.linux },
