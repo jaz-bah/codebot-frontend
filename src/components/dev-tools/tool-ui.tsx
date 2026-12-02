@@ -1,14 +1,11 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
-import { Check, ChevronRight, Copy, RotateCcw } from "lucide-react"
+import { Check, Copy, RotateCcw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { ROUTES } from "@/constants/routes"
-import { getCategory, getDevTool } from "@/constants/dev-tools"
 import { recordDevToolVisit } from "@/hooks/use-dev-tool-activity"
 import { useCopy } from "@/hooks/use-copy"
 import { normalizeHex } from "@/utils/box-shadow"
@@ -26,50 +23,18 @@ export function ToolHeader({
   id: string
   actions?: React.ReactNode
 }) {
-  const tool = getDevTool(id)
-  const category = tool ? getCategory(tool.category) : null
-
   React.useEffect(() => {
     recordDevToolVisit(id)
   }, [id])
 
-  if (!tool || !category) return null
+  // Tool pages no longer repeat a page title/description — the shell and the
+  // catalogue already identify the tool. Only the optional action row remains.
+  if (!actions) return null
 
   return (
-    <header className="flex flex-col gap-2.5">
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground"
-      >
-        <Link
-          href={ROUTES.devTools.root}
-          className="transition-colors hover:text-foreground"
-        >
-          Dev Tools
-        </Link>
-        <ChevronRight className="size-3 shrink-0 opacity-60" aria-hidden />
-        <span>{category.label}</span>
-        <ChevronRight className="size-3 shrink-0 opacity-60" aria-hidden />
-        <span aria-current="page" className="text-foreground/80">
-          {tool.title}
-        </span>
-      </nav>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <h1 className="font-heading text-lg font-semibold tracking-tight">
-            {tool.title}
-          </h1>
-          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            {tool.description}
-          </p>
-        </div>
-        {actions ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-            {actions}
-          </div>
-        ) : null}
-      </div>
-    </header>
+    <div className="flex flex-wrap items-center justify-end gap-1.5">
+      {actions}
+    </div>
   )
 }
 
